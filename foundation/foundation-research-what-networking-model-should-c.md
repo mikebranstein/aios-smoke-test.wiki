@@ -1,46 +1,55 @@
 # Foundation Research: Networking Model for Co-op Sync
 
 ## Summary
-Use a **host-authoritative co-op model** for initial Co-op Sync: one player hosts and simulates shared routine state, the peer acts as client, and the backend performs server-side validation for session metadata and score submission on ranked/competitive surfaces. This best balances rhythm responsiveness, implementation complexity, and anti-cheat needs for an indie-scale, PC-first launch.
+Adopt a **host-authoritative co-op sync model** for Skyline Rhythm: one player hosts the authoritative session simulation while the peer sends timestamped inputs, with short local prediction/correction windows to preserve rhythm feel. This approach best fits latency-sensitive two-player co-op on PC-first scope, balancing responsiveness, implementation complexity, and moderate anti-cheat needs.
 
 ## Decision
-Adopt **host-authoritative co-op** as the default networking model for the first Co-op Sync release.
+Use **host-authoritative networking** as the default model for initial Co-op Sync.
 
 Decision boundaries:
-- One player host is authoritative for shared co-op routine state during a session.
-- Non-host peer uses client-side prediction/input buffering to preserve timing feel.
-- Backend authority is applied to post-run validation and ranked-result acceptance rather than full real-time simulation.
-- Dedicated fully authoritative servers are deferred unless measured latency/error budgets or abuse rates require escalation.
+1. One player host is authoritative for real-time shared co-op simulation during a session.
+2. The non-host peer sends timestamped inputs and uses short buffering/prediction with bounded correction windows.
+3. Real-time dedicated server authority is out of MVP scope for co-op sync.
+4. Competitive integrity is enforced outside host trust boundaries: ranked/seasonal outcomes rely on server-validated asynchronous submissions and replay/sanity validation workflows.
 
-Confidence: **Medium** (direction is well-supported by genre and cost/latency tradeoffs; final tuning depends on explicit latency/error budgets).
+Operational expectations:
+- Define explicit latency/jitter budgets and tune input buffer/correction windows to keep timing cadence stable.
+- Capture network quality and correction telemetry to detect poor session quality and desync trends.
+- Keep escalation criteria documented for when dedicated authoritative infrastructure becomes necessary.
 
 ## Alternatives Considered
-1. **Fully authoritative dedicated server**
-   - Pros: strongest anti-cheat posture and consistency guarantees.
-   - Cons: highest infrastructure/operations burden and increased risk to timing feel due to extra network path for real-time rhythm input.
-2. **Lockstep/P2P**
-   - Pros: lower backend burden and straightforward peer setup.
-   - Cons: fragile under jitter/spikes, degraded experience when one peer performs poorly, weaker practical cheat resistance for competitive outcomes.
+1. **Dedicated authoritative servers (real-time):**
+   - Pros: strongest cheat resistance and consistent authority model.
+   - Cons: extra RTT harms beat-precision feel for latency-sensitive rhythm interactions; materially higher infrastructure and operational cost at MVP.
+
+2. **Lockstep/P2P deterministic model:**
+   - Pros: low infra cost and simple hosting assumptions.
+   - Cons: highly sensitive to packet delay/loss; stalls/desync behavior is disruptive for timing-critical cadence and player experience.
 
 ## Evidence
-- Rhythm gameplay requires crisp local input feel; host-authoritative designs preserve immediate local responsiveness better than strict server-roundtrip authority in early-stage implementations.
-- Compared with lockstep/P2P, host-authoritative generally tolerates real-world jitter more gracefully when paired with buffering/reconciliation.
-- Project constraints indicate indie-scale team/budget and PC-first scope, making dedicated authoritative server operations less attractive for initial delivery.
-- Competitive integrity needs can be narrowed to server-validated metadata/score acceptance, reducing real-time infra complexity while protecting ranked surfaces.
+- Research outcome for issue #177 recommends host-authoritative co-op as best fit for tight timing gameplay and small-session PC scope.
+- Comparative tradeoff analysis indicates dedicated server authority improves anti-cheat but adds latency/cost pressure inappropriate for initial co-op goals.
+- Lockstep/P2P was assessed as insufficiently tolerant to jitter/loss for rhythm-critical responsiveness and cadence stability.
+- Existing foundation decisions emphasize preserving low-latency gameplay while applying server trust boundaries where integrity requirements are highest.
 
 ## Risks and Mitigations
-- **Risk: Host advantage or manipulation.**
-  - Mitigation: deterministic scoring windows, periodic reconciliation checks, and server-side post-run validation for ranked submissions.
-- **Risk: Host disconnect or migration instability.**
-  - Mitigation: explicit host-migration/rejoin rules, bounded pause/recovery windows, and state handoff constraints.
-- **Risk: Sync drift in unstable networks.**
-  - Mitigation: input buffering, correction thresholds, and reconciliation cadence tuned to acceptable RTT/jitter envelopes.
-- **Risk: Assumption mismatch (co-op becomes high-stakes/esports-like).**
-  - Mitigation: define escalation triggers for moving to stronger central authority when abuse rate, fairness incidents, or latency budgets demand it.
+- **Risk: Host trust can be abused (score/session tampering).**
+  **Mitigation:** keep ranked/seasonal acceptance server-validated; require replay/sanity checks and flag suspicious runs.
+
+- **Risk: Host-client desync under jitter or packet loss.**
+  **Mitigation:** enforce bounded prediction/correction windows, add rollback/reconciliation safeguards where needed, and track correction frequency telemetry.
+
+- **Risk: Variable player experience based on host network quality.**
+  **Mitigation:** gate matchmaking/session quality with minimum network thresholds, surface quality indicators, and provide host handoff/reconnect policies where feasible.
+
+- **Risk: Future competitive real-time modes may outgrow host-authoritative limits.**
+  **Mitigation:** document measurable migration triggers (abuse rate, latency/error budget misses, concurrency scale) and maintain a path to dedicated authority for future phases.
 
 ## Traceability
 - Foundation issue: #172
 - Research issue: #177
-- Research title: [foundation-research] What networking model should co-op sync use (authoritative server, host-authoritative, or lockstep/P2P), and how does that decision align with latency tolerance and anti-cheat needs? for #172
-- Related wiki context: `foundation/foundation-research-which-architecture-topology-sh.md` (modular monolith with selective services)
-- References provided in source context: dedicated-server, host-authoritative, and lockstep/P2P tradeoff analysis summarized in research issue #177.
+- Research title: "[foundation-research] What networking model should co-op sync use (authoritative server, host-authoritative, or lockstep/P2P), and how does that decision align with latency tolerance and anti-cheat needs? for #172"
+- ADR reference: `docs/adr/adr-co-op-sync-networking-uses-host-authoritative.md`
+- Related foundation pages:
+  - `foundation/foundation-research-which-architecture-topology-sh.md`
+  - `foundation/foundation-research-what-is-the-authoritative-stat.md`
