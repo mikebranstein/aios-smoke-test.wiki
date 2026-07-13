@@ -6,5 +6,6 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 
 | Page | Description |
 |---|---|
+| [Foundation Research: Standard Language and Core Framework Stack](foundation/foundation-research-what-language-and-core-framewo) | Standardize on **C# + Unity** as the single primary stack for gameplay and game-adjacent tooling, and use backend services only by exception, implemented in **C#/.NET** when required. This minimizes s… |
 | [Summary](foundation/foundation-research-which-architecture-topology-sh) | Skyline Rhythm should use a modular monolith at MVP: keep core gameplay and authoritative simulation in the PC client while introducing minimal online services for identity/session orchestration, asyn… |
 | [Primary PC Runtime/Engine for Skyline Rhythm](foundation/foundation-research-which-pc-runtime-engine-is-the) | Skyline Rhythm should use **Unreal Engine 5 (UE5)** as the primary PC runtime/engine for development and release. This aligns best with the project’s stated ambition for reactive environments, cinemat… |
