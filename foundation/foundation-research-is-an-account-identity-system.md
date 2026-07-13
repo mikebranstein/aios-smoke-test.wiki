@@ -1,52 +1,45 @@
 # Foundation Research: Is an Account/Identity System Required at MVP?
 
 ## Summary
-A lightweight account/identity system is required at MVP to preserve leaderboard integrity, establish ownership for sharing, and enable reliable cross-session progression continuity. MVP should support offline guest play, but global leaderboard submission, public sharing, and cloud progression sync must require authenticated identity.
+A lightweight account/identity system is required at MVP for features that rely on persistence beyond a single local session/device (leaderboards, sharing, and cross-session progression). MVP should support local guest play for onboarding and offline use, while requiring authenticated identity for trusted online actions.
 
 ## Decision
-Adopt a **lightweight MVP identity model** with strict boundaries and data isolation.
+Adopt a **hybrid MVP identity model** with explicit identity boundaries and strict data isolation.
 
-1. Use a platform-backed account as the canonical identity when available; otherwise use a first-party account system.
-2. Assign one immutable canonical `player_id` per account.
-3. Permit guest/offline play, but gate online trust-sensitive features behind authentication:
-   - global leaderboard submission,
-   - public sharing/publishing,
-   - cloud progression synchronization.
-4. Enforce identity boundaries and isolation rules:
-   - progression, cosmetics, and personal stats are private-by-default and scoped to `player_id`,
-   - shared artifacts expose only explicitly published metadata,
-   - leaderboard records keep only minimal public profile fields plus anti-abuse telemetry,
-   - co-op session data is partitioned per participant identity, with explicit consent required for shared outputs.
-
-This approach fits MVP scope while preserving forward compatibility and reducing migration risk.
+1. Require authenticated identity for:
+   - leaderboard submission,
+   - cloud progression synchronization,
+   - publishing shared artifacts.
+2. Allow unauthenticated local guest play for onboarding and offline sessions.
+3. Use one account identity per progression profile; do not implicitly merge profiles across devices or local users.
+4. Require distinct identities for co-op participants when writing trusted online data.
+5. Store gameplay/progression under an internal `player_id`; expose only a user-chosen public handle on leaderboards/shares.
+6. Keep PII and authentication credentials in a separate protected store from gameplay/progression data.
+7. Enforce per-account authorization on all read/write APIs.
 
 ## Alternatives Considered
-### 1. No accounts at MVP
-- Pros: fastest initial implementation and lowest immediate onboarding friction.
-- Cons: weak leaderboard trust, unreliable cross-device progression continuity, unclear ownership of shared artifacts, and high-risk migration/refactor later.
-
-### 2. Fully featured social account system at MVP
-- Pros: richer capabilities from day one (social graph, broader profile features, advanced account tooling).
-- Cons: over-scoped for MVP, higher delivery and operational risk, and unnecessary complexity for current objectives.
+1. **No account system at MVP**: Rejected; cannot reliably support anti-abuse leaderboard trust, ownership of shared content, or cross-session continuity across devices.
+2. **Full mandatory authentication for all play**: Rejected; harms onboarding and offline usability.
+3. **Platform-only identity with no first-party fallback**: Rejected; creates portability and dependency risk where platform identity is unavailable or insufficient.
 
 ## Evidence
-- MVP target features (leaderboards, sharing, and cross-session progression) inherently require durable ownership and anti-abuse controls.
-- Deferring identity increases migration complexity and trust risk once online features are already live.
-- Common game-service patterns support a guest-first flow with authenticated gating for trust-sensitive online actions.
-- Confidence: **Medium** due to likely alignment with standard practice, with some platform/legal constraints not fully specified in the available context.
+- Leaderboards and public sharing require accountable identity to preserve integrity and ownership.
+- Cross-session/cross-device progression continuity requires stable account linkage.
+- Separating public profile data from sensitive identity/auth data reduces privacy and compliance scope at MVP.
+- Internal `player_id` plus per-account API authorization aligns with least-privilege and predictable data ownership boundaries.
 
 ## Risks and Mitigations
-- **Risk: onboarding friction reduces conversion.**
-  - Mitigation: guest-first onboarding; prompt for account only at first online action requiring trust.
-- **Risk: privacy/compliance exposure.**
-  - Mitigation: data minimization, explicit consent boundaries, and defined deletion/export paths.
-- **Risk: abuse/cheat degrades leaderboard quality.**
-  - Mitigation: signed submissions, rate limiting, moderation workflow, and minimal but sufficient anti-abuse telemetry.
-- **Risk: platform identity availability varies.**
-  - Mitigation: fallback to first-party account while preserving canonical `player_id` semantics.
+- **Risk:** Guest-to-account transition confusion or data loss.
+  **Mitigation:** Provide explicit upgrade/link flow and clear UX for what data is local-only vs cloud-linked.
+- **Risk:** Privacy exposure through social surfaces.
+  **Mitigation:** Expose only public handle; keep PII and auth data in a protected, separate store.
+- **Risk:** Account friction reduces early retention.
+  **Mitigation:** Keep guest onboarding/offline play available; gate only trust-sensitive online features.
+- **Risk:** Authorization mistakes could leak or corrupt account-scoped data.
+  **Mitigation:** Enforce server-side per-account checks on every read/write endpoint and keep strict resource scoping by `player_id`.
 
 ## Traceability
 - Foundation issue: #172
 - Research issue: #178
 - Research title: "[foundation-research] Is an account/identity system required at MVP for leaderboards, sharing, and cross-session progression, and if so what identity boundaries and data isolation rules apply? for #172"
-- Related architecture context: `foundation/foundation-research-which-architecture-topology-sh.md` (notes minimal identity/session orchestration services at MVP).
+- ADR link: `docs/adr/adr-mvp-identity-boundaries-and-data-isolation.md`
