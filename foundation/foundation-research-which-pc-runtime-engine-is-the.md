@@ -1,50 +1,47 @@
-# Primary PC Runtime/Engine for Skyline Rhythm
+# Foundation Research: Primary PC Runtime/Engine Decision
 
 ## Summary
-Skyline Rhythm should use **Unreal Engine 5 (UE5)** as the primary PC runtime/engine for development and release. This aligns best with the project’s stated ambition for reactive environments, cinematic presentation, dynamic music layering hooks, and high-fidelity animation/physics readability while keeping critical production systems in one integrated ecosystem.
+Skyline Rhythm should standardize on **Unreal Engine 5 (UE5)** as the primary PC runtime for development and release. UE5 best matches the project’s core needs—tight rhythm feel, expressive animation, reactive environments, and cinematic presentation—while providing mature integrated tooling for animation, sequencing, audio, rendering, and PC shipping workflows.
 
 ## Decision
-Adopt **Unreal Engine 5** as the primary engine target for PC-first development and release.
+Adopt **Unreal Engine 5** as the primary PC runtime/engine for Skyline Rhythm.
 
-Decision scope and constraints:
-- Scope: Core runtime/engine choice for the project’s PC release path.
-- Team constraint (inferred): Small-to-mid team benefits from integrated tooling and reduced custom glue.
-- Production constraint (inferred): Need a practical path to rhythm/animation prototypes with mature ecosystem support.
+Decision boundaries and constraints:
+1. **Scope:** Primary engine/runtime for PC-first development and release.
+2. **Team constraint:** Staff at least one experienced Unreal technical lead and define clear Blueprint/C++ ownership boundaries.
+3. **Tooling constraint:** Prioritize high-quality state machines, Control Rig/IK, sequencing/cinematics, and music-reactive implementation support.
+4. **Delivery constraint:** Keep early milestones scoped to a performance-budgeted vertical slice before broader content expansion.
 
-Confidence: **Medium** (strong product-fit, but explicit team skill and budget details are incomplete).
+Confidence: **Medium** — the recommendation is strongly aligned to project requirements and common production practice, with remaining uncertainty tied to final staffing and current team skill inventory.
 
 ## Alternatives Considered
 ### Unity
-- Pros: Faster onboarding for many teams, large talent pool.
-- Cons: Package fragmentation and additional integration effort for high-end animation/cinematic pipelines increase coordination and delivery risk for this specific vision.
+- **Pros:** Faster iteration for many teams, broad generalist familiarity, mature ecosystem.
+- **Cons:** Higher integration overhead to reach comparable high-end animation/cinematic defaults; more pipeline assembly risk for this project’s aspirational presentation.
+- **Why not selected:** Viable, but weaker out-of-the-box fit for the specific rhythm-plus-cinematic-plus-reactive target without additional package/pipeline work.
 
 ### Godot
-- Pros: Lightweight, cost-effective, rapid iteration.
-- Cons: Weaker out-of-box support for AAA-grade animation/cinematic workflows and large-project content pipelines raises execution risk for the intended visual/audio spectacle.
+- **Pros:** Lightweight, cost-friendly, efficient iteration loop.
+- **Cons:** Higher execution risk for this project’s visual/audio reactivity ambition and advanced content pipeline demands at target quality.
+- **Why not selected:** Strong for smaller-scope execution, but risk profile is higher against Skyline Rhythm’s intended production goals.
 
 ## Evidence
-- Research indicates project goals emphasize cinematic, reactive, and high-fidelity presentation on PC.
-- UE5 offers a consolidated toolchain for:
-  - Animation state control
-  - Sequencing/cinematic workflows
-  - Audio integration points
-  - Profiling/performance tooling
-- Marketplace/plugin maturity is likely to accelerate early rhythm + animation prototyping for a small-to-mid team.
-- Assumptions noted in source research:
-  - Team can recruit or upskill at least one experienced UE technical owner.
-  - PC baseline includes discrete-GPU capability suitable for modern 3D rendering.
-  - Co-op networking scope remains limited for MVP.
+1. The project requires strong animation readability and expressive character/environment response; UE5 provides mature animation systems (state machines, Control Rig/IK) and sequencing support in a unified runtime.
+2. The project targets rhythm-coupled cinematic presentation; UE5’s integrated sequencing/cinematics and high-fidelity rendering reduce glue-code and pipeline fragmentation risk.
+3. The project needs robust audio and reactive-content workflows; UE5 offers production-proven tooling suitable for music-reactive gameplay and presentation integration.
+4. PC-first release workflows are mature in UE5, reducing late-stage release process uncertainty relative to less-integrated alternatives for this specific scope.
 
 ## Risks and Mitigations
-1. Risk: UE5 performance overhead on mid-range PCs.
-   - Mitigation: Set strict frame-time budgets early, define scalability tiers, and profile from the first vertical slice.
-2. Risk: Team skill mismatch if UE experience is limited.
-   - Mitigation: Run a short onboarding sprint and lock coding/content conventions early.
-3. Risk: Feature creep enabled by engine breadth.
-   - Mitigation: Enforce a narrow MVP feature gate tied to rhythm-feel and animation readability milestones.
+1. **Risk:** Unreal proficiency gap in current team.
+   **Mitigation:** Require one experienced Unreal lead, establish Blueprint/C++ boundaries early, and constrain initial scope to a focused vertical slice.
+2. **Risk:** Performance scope creep from high-fidelity ambitions.
+   **Mitigation:** Define explicit min-spec PC budgets, gate milestone exit on measured performance targets, and defer expensive fidelity features until budget headroom is proven.
+3. **Risk:** Rhythm timing precision degradation under frame variance.
+   **Mitigation:** Decouple gameplay timing from render frame, implement deterministic timing windows, and validate input/audio sync in early prototype milestones.
 
 ## Traceability
-- Foundation issue: #172
-- Research issue: #174
-- Research title: "[foundation-research] Which PC runtime/engine is the primary target for development and release (e.g., Unreal, Unity, Godot), and what constraints from team skills and required rhythm/animation tooling drive that choice? for #172"
-- Source summary: Foundation research output recommending UE5 with Unity/Godot alternatives, risk analysis, assumptions, and medium confidence.
+- Foundation issue: **#172**
+- Research issue: **#174**
+- Research title: **[foundation-research] Which PC runtime/engine is the primary target for development and release (e.g., Unreal, Unity, Godot), and what constraints from team skills and required rhythm/animation tooling drive that choice?**
+- Related ADR: `docs/adr/adr-adopt-unreal-engine-5-as-primary-pc-runtime-fo.md`
+- Source summary alignment: Recommendation and confidence reflect the research output for #174, including explicit assumptions and mitigation strategy.
