@@ -6,6 +6,7 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 
 | Page | Description |
 |---|---|
+| [Agent Autonomy Boundary Policy](foundation/agent-autonomy-boundary-policy) | Define an explicit two-tier autonomy boundary for repository agents: agents may execute localized, reversible, low-blast-radius work within established architecture without prior approval, while archi… |
 | [Foundation Decision 160 - Identity and Account Model](foundation/foundation-decision-160-identity-and-account-model) | Adopt an offline-first identity approach where local profiles are the required baseline for all players, and platform-linked accounts are optional and only needed when players use online features such… |
 | [Foundation Research #158 - Engine/Runtime and Primary Language Stack](foundation/foundation-research-158-engine-runtime-and-primary-language-stack) | For a PC-first rhythm game with future co-op/live ambitions, the recommended standard stack is **Unreal Engine 5** with **C++ for core gameplay/systems** and **Blueprint for designer/content iteration… |
 | [Foundation Research #161 - Canonical State and Persistence Strategy](foundation/foundation-research-161-canonical-state-and-persistence-strategy) | Adopt a hybrid authority model: local-first canonical state for offline progression and customization, and server-authoritative canonical state for competitive/ranked domains. Persist all domains thro… |
