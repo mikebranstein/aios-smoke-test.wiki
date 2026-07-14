@@ -10,3 +10,4 @@
 | `foundation/ci-cd-and-branch-protection-for-agent-authored-cha.md` | #186 | Defines a trunk-based CI/CD and protected-main policy for agent-authored changes with required deterministic gameplay checks, code owner approval, and smoke validation to prevent regressions and integration drift. |
 | `foundation/foundation-research-which-security-privacy-complia.md` | #187 | Updated the foundation security/privacy baseline to a launch-blocking child-safety, regional privacy, and UGC-control standard with mandatory pre-go-live controls for US and EU/UK scope. |
 | `foundation/foundation-research-what-is-the-explicit-agent-aut.md` | #188 | Defines a two-tier agent autonomy boundary: agents may independently execute implementation and gameplay-adjacent tuning within fixed guardrails, while any product-defining change requires ADR escalation before merge. |
+| `discovery/discovery-run-summary.md` | #0 | Discovery run summary |

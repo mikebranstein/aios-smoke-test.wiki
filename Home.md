@@ -2,6 +2,12 @@
 
 _Auto-generated navigation index. It lists every page in this wiki and is updated automatically as pages are added, updated, or reorganized._
 
+## discovery
+
+| Page | Description |
+|---|---|
+| [Discovery Run Summary](discovery/discovery-run-summary) | DISCOVERY_HALTED_NO_FOCUS |
+
 ## foundation
 
 | Page | Description |
