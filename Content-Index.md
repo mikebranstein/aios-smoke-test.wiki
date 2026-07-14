@@ -3,7 +3,7 @@
 | Wiki Page | Source Issue | Summary |
 |---|---|---|
 | `foundation/foundation-research-should-skyline-rhythm-ship-as.md` | #181 | Foundation research #181 recommends a modular monolith for Skyline Rhythm’s initial PC release, with explicit domain boundaries and a planned path for later service extraction if scale demands it. |
-| `foundation/foundation-research-what-engine-runtime-and-networ.md` | #182 | Standardized runtime/network stack decision: use Unreal Engine 5 (C++) with EOS P2P plus rollback-capable sync and input-delay controls for deterministic-feeling PC-first rhythm-action co-op. |
+| `foundation/foundation-research-what-engine-runtime-and-networ.md` | #182 | Standardized Skyline Rhythm on Godot 4.x (C# gameplay) with deterministic fixed-timestep simulation and rollback/prediction co-op networking over ENet/WebSocket for PC-first delivery. |
 | `foundation/foundation-research-what-is-the-authoritative-stat.md` | #183 | Updated authoritative state model to a server-canonical event-sourced progression ledger with signed offline/co-op reconciliation and season-scoped anti-cheat-gated leaderboard projections. |
 | `foundation/foundation-research-what-multiplayer-model-should.md` | #185 | Co-op Sync should use hosted authoritative client-server match authority to maximize timing fairness, anti-cheat integrity, and reliable shared-session outcomes while managing cost via lightweight regional instances. |
 | `foundation/foundation-research-what-identity-account-model-is.md` | #184 | Platform-linked accounts are selected as the MVP canonical identity model with offline guest fallback and a scoped set of portable player data across devices. |
