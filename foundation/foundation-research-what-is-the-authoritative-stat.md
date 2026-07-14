@@ -1,40 +1,53 @@
-# Authoritative State Model for Scoring, Progression, and Seasonal Leaderboards
+# Summary
+Adopt an event-sourced, server-authoritative canonical progression ledger with mode-specific projections so scoring and progression remain consistent across offline solo play, co-op sessions, and async rivalry seasons while preserving responsiveness and competitive integrity.
 
-## Summary
-This page defines the authoritative state model for scoring, progression, and seasonal leaderboards across offline play, co-op sessions, and async rivalry modes. The selected approach combines local deterministic event-sourcing for responsive gameplay with server-authoritative validation and canonical storage for competitive outcomes.
+# Decision
+Use a canonical **server-authoritative progression ledger** as the system of record for scoring facts, progression mutations, and season-eligible outcomes.
 
-## Decision
-Adopt a hybrid authoritative state model:
+Operational model:
+- During offline and co-op runtime, clients write to a **local append-only event journal** for low-latency gameplay continuity.
+- On reconnect or session close, clients submit a **signed session manifest** plus event stream metadata.
+- The backend performs deterministic validation/merge and commits accepted facts to the canonical ledger.
+- Leaderboards are **season-scoped projection views** derived from the canonical ledger, gated by anti-cheat validation tiers.
+- Separate immutable scoring facts from mutable read models (progression and leaderboard projections) to allow projection evolution without rewriting historical facts.
 
-- Use local deterministic event-sourcing as the runtime authority for moment-to-moment scoring and progression during offline and co-op sessions.
-- Require signed run manifests, deterministic replay hashes, and server-side validation for seasonal leaderboard submissions and async rivalry outcomes.
-- Persist validated competitive outcomes to a server-authoritative canonical ledger before any leaderboard write.
+This replaces ambiguous hybrid authority by making canonical authority explicit at the server ledger while retaining offline-first capture and deterministic reconciliation.
 
-This balances low latency and offline resilience with competitive integrity.
+# Alternatives Considered
+1. Fully server-authoritative live runtime for all modes.
+   - Pros: maximal central control and anti-cheat posture.
+   - Cons: poor offline behavior and degraded playability under unreliable connectivity.
 
-## Alternatives Considered
-1. Fully server-authoritative runtime state across all modes.
-   - Pros: Strong integrity and centralized control.
-   - Cons: Poor offline support, higher latency, increased operational complexity and cost.
-2. Fully client-authoritative state with periodic sync.
-   - Pros: Best responsiveness and simpler implementation.
-   - Cons: Weak trust for competitive systems and higher exploit/tampering risk.
+2. Primarily client-authoritative progression with asynchronous upload.
+   - Pros: simplest offline UX and low infrastructure burden.
+   - Cons: weak trust model for competitive outcomes and high tamper risk.
 
-## Evidence
-- The mode mix includes offline play, co-op sessions, and async rivalry, which requires both responsiveness and anti-tamper controls.
-- Industry practice for mixed offline/competitive games commonly uses deterministic local simulation plus server validation for ranked outcomes.
-- Confidence is MEDIUM-HIGH based on fit to project constraints: PC-first deployment, available account identity, and moderate anti-cheat budget.
+3. Per-mode disconnected state models (separate logic for offline/co-op/rivalry).
+   - Pros: local optimization per mode.
+   - Cons: consistency drift, duplicated rules, and complex cross-mode reconciliation.
 
-## Risks and Mitigations
-- Co-op desync or replay divergence.
-  - Mitigation: Lockstep tick protocol, versioned simulation contract, and divergence detection.
-- Fraudulent leaderboard submissions.
-  - Mitigation: Hardware/account-bound signing, anomaly detection, and audit queue review.
-- Seasonal migration errors.
-  - Mitigation: Immutable season snapshots, migration rehearsals, and rollback scripts.
+# Evidence
+- Research conclusion recommends a server-authoritative canonical ledger with mode-specific projections as the best fit for cross-mode consistency and offline-first requirements.
+- Signed session manifests and deterministic merge semantics support reconnect reconciliation without blocking local progression during offline/co-op play.
+- Season leaderboard integrity improves when only anti-cheat-validated canonical facts are eligible for projection into ranked views.
+- Event-sourcing cleanly separates immutable scoring events from derived read models, enabling projection changes across seasons without historical data loss.
 
-## Traceability
+# Risks and Mitigations
+- Risk: Manifest spoofing or tampered local journals.
+  - Mitigation: Signature verification, replay/hash validation, monotonic sequence checks, and rejection/quarantine pipelines.
+
+- Risk: Merge conflicts or nondeterministic reconciliation after reconnect.
+  - Mitigation: Deterministic ordering rules, idempotent event ingestion, and strict schema/versioned manifest contracts.
+
+- Risk: Projection lag causing player-visible leaderboard delay.
+  - Mitigation: Bounded-latency projection workers, freshness SLOs, and UI states that distinguish pending vs validated standings.
+
+- Risk: Rule evolution across seasons invalidates comparability.
+  - Mitigation: Season-scoped projection definitions, explicit ruleset versioning, and immutable historical season snapshots.
+
+# Traceability
 - Foundation issue: #180
 - Research issue: #183
-- Research title: [foundation-research] What is the authoritative state model for scoring, progression, and seasonal leaderboards across offline play, co-op sessions, and async rivalry modes? for #180
-- Source summary: Hybrid model recommendation with comparative alternatives, risk analysis, assumptions, and confidence assessment from issue #183.
+- Research title: "[foundation-research] What is the authoritative state model for scoring, progression, and seasonal leaderboards across offline play, co-op sessions, and async rivalry modes? for #180"
+- ADR: `docs/adr/adr-authoritative-state-model-for-scoring-progress.md`
+- Supersedes/updates prior content at: `foundation/foundation-research-what-is-the-authoritative-stat.md`
