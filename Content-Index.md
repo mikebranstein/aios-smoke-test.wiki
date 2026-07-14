@@ -2,7 +2,7 @@
 
 | Wiki Page | Source Issue | Summary |
 |---|---|---|
-| `foundation/foundation-research-should-skyline-rhythm-ship-as.md` | #181 | Foundation research #181 recommends a modular monolith for Skyline Rhythm’s initial PC release, with explicit domain boundaries and a planned path for later service extraction if scale demands it. |
+| `foundation/foundation-research-should-skyline-rhythm-ship-as.md` | #181 | Skyline Rhythm runtime architecture decision updated to modular monolith for PC v1 with explicit module boundaries, extraction triggers, and integrity-focused mitigations. |
 | `foundation/foundation-research-what-engine-runtime-and-networ.md` | #182 | Standardized Skyline Rhythm on Godot 4.x (C# gameplay) with deterministic fixed-timestep simulation and rollback/prediction co-op networking over ENet/WebSocket for PC-first delivery. |
 | `foundation/foundation-research-what-is-the-authoritative-stat.md` | #183 | Updated authoritative state model to a server-canonical event-sourced progression ledger with signed offline/co-op reconciliation and season-scoped anti-cheat-gated leaderboard projections. |
 | `foundation/foundation-research-what-multiplayer-model-should.md` | #185 | Co-op Sync should use hosted authoritative client-server match authority to maximize timing fairness, anti-cheat integrity, and reliable shared-session outcomes while managing cost via lightweight regional instances. |
