@@ -1,1 +1,9 @@
 # Wiki Index
+
+_Auto-generated navigation index. It lists every page in this wiki and is updated automatically as pages are added, updated, or reorganized._
+
+## foundation
+
+| Page | Description |
+|---|---|
+| [Summary](foundation/foundation-research-should-skyline-rhythm-ship-as) | Skyline Rhythm should ship on PC as a modular monolith with explicit domain boundaries for solo progression, co-op synchronized sessions, and asynchronous competition to maximize delivery speed while… |
