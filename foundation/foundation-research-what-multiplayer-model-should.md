@@ -1,36 +1,49 @@
 # Summary
-For Co-op Sync, the recommended multiplayer model is a **hosted authoritative client-server** approach using lightweight dedicated match instances (or small pooled relay-backed servers) per session, because it best preserves timing fairness, anti-cheat integrity, and session reliability for 2-player rhythm gameplay.
+Adopt **hosted client-server (dedicated authoritative servers)** as the default multiplayer model for Co-op Sync because it best balances latency tolerance, anti-cheat integrity, and sustainable operations for a rhythm-coordination experience.
 
 # Decision
-Adopt **hosted authoritative client-server** as the default multiplayer model for Co-op Sync.
+Use **hosted authoritative client-server** for Co-op Sync by default, with dedicated authoritative match servers (or equivalent pooled authoritative workers) as the canonical simulation authority.
 
-Implementation direction:
-- Run each co-op match on a short-lived authoritative server instance (or equivalent pooled authoritative worker) in-region where possible.
-- Keep clients responsible for responsive local feedback, but treat server simulation and validation as canonical for shared combo, score-relevant state, and match outcomes.
-- Use client-side prediction and server reconciliation tuned to rhythm timing windows to balance feel and integrity.
-
-This decision is based on the assumption that score trust and fairness matter for progression and leaderboard-connected outcomes, and that the team can operate basic backend infrastructure.
+Decision details:
+- The server is authoritative for shared gameplay state, score-relevant events, combo-linked outcomes, and final match results.
+- Clients prioritize responsive local feel with prediction/latency masking, then reconcile to server truth.
+- Regional placement and session admission rules should minimize avoidable RTT variance for 2-player synchronization quality.
+- Anti-cheat posture assumes server-side validation for critical events and rejects trust-based client claims for competitive or progression-sensitive outcomes.
+- Infra cost is accepted as a strategic tradeoff for fairness, consistency, and player trust in a flagship co-op mode.
 
 # Alternatives Considered
 ## Listen server (player-hosted authority)
-Not selected. It reduces infrastructure spend but introduces host advantage, host migration/session fragility, and additional NAT/connectivity friction that weakens fairness and consistency for timing-critical co-op play.
+Not selected. Lower operating cost, but introduces host advantage, host migration/disconnect fragility, and inconsistent session quality tied to player hardware and uplink conditions.
 
-## Pure P2P
-Not selected. It minimizes server cost but has the largest cheat/tamper surface and the hardest path to consistent deterministic-feeling synchronization across heterogeneous consumer networks.
+## Pure peer-to-peer (P2P)
+Not selected. Lowest central hosting cost, but materially weaker cheat resistance and state consistency for score/progression-linked outcomes, with greater complexity in trust and arbitration.
+
+## Hybrid fallback where non-critical sessions use listen/P2P
+Partially considered. Could reduce cost in constrained scenarios, but not selected as default because mixed authority models increase complexity, player expectation mismatch, and quality variance.
 
 # Evidence
-- Rhythm/timing-centric co-op mechanics depend on stable shared timing and predictable conflict resolution; authoritative server arbitration improves consistency under jitter and packet variance.
-- Anti-cheat and score-integrity goals are materially stronger when canonical state and outcome validation are server-side.
-- Hosted authoritative models are the common pattern for multiplayer experiences where fairness and trust outweigh minimal infra cost.
-- Research confidence is **MEDIUM-HIGH** given assumptions: 2-player sessions, progression/leaderboard relevance, and basic backend ops capability.
+- Research conclusion for issue #185 recommends hosted authoritative client-server as the best balance for Co-op Sync latency tolerance, anti-cheat needs, and operating cost.
+- Co-op Sync is rhythm-coordination sensitive; synchronization quality and fairness directly affect perceived gameplay trust.
+- Hosted authority eliminates host advantage and avoids most trust-based exploit classes present in listen/P2P approaches.
+- Dedicated authority avoids listen-server migration/disconnect instability and improves consistency across heterogeneous player networks.
+- Higher infrastructure spend is justified for a flagship co-op experience where reliability and integrity are core product values.
 
 # Risks and Mitigations
-- **Operating cost growth**: Use short-lived micro-instances, strict CPU/bandwidth budgets, and autoscaling/pooling policies.
-- **Backend complexity**: Start with a narrow match-service surface and explicit observability from day one (session lifecycle, disconnect reasons, reconciliation metrics).
-- **Regional latency variance**: Place sessions regionally, expose RTT/jitter telemetry, and tune prediction/reconciliation thresholds to rhythm judgment windows.
-- **Perceived input delay under poor networks**: Apply client-side responsiveness techniques with bounded correction policies to avoid disruptive state snaps.
+- **Risk: Higher infrastructure and operations cost.**  
+  **Mitigation:** Right-size capacity with short-lived match workers, autoscaling, and regional demand shaping; monitor cost-per-match and optimize server density.
+
+- **Risk: Perceived input delay under poor network conditions.**  
+  **Mitigation:** Use client prediction, reconciliation tuned to rhythm timing windows, jitter buffers, and strict region/quality gates for matchmaking.
+
+- **Risk: Operational complexity and service reliability burden.**  
+  **Mitigation:** Start with narrow authoritative scope for score-critical state, enforce SLOs, add robust observability, and stage rollouts with fallback admission controls.
+
+- **Risk: Residual cheat vectors on clients (automation, memory tampering).**  
+  **Mitigation:** Keep server validation for authoritative outcomes, add anomaly detection and enforcement pipelines, and protect high-value events with integrity checks.
 
 # Traceability
-- Foundation issue: [#180](https://github.com/mikebranstein/aios-workshop-instructions/issues/180)
-- Research issue: [#185](https://github.com/mikebranstein/aios-workshop-instructions/issues/185)
-- Related foundation context: `foundation/foundation-research-what-engine-runtime-and-networ.md` (engine/runtime + networking stack baseline), `foundation/foundation-research-what-is-the-authoritative-stat.md` (authoritative scoring/progression model).
+- Foundation issue: #180
+- Research issue: #185
+- Research title: **[foundation-research] What multiplayer model should Co-op Sync use (hosted client-server, listen server, or P2P) to balance latency tolerance, anti-cheat needs, and operating cost? for #180**
+- ADR reference: `docs/adr/adr-adopt-hosted-authoritative-client-server-model.md`
+- Updated wiki page path: `foundation/foundation-research-what-multiplayer-model-should.md`
