@@ -1,54 +1,43 @@
 # Summary
-Adopt a launch compliance baseline that defaults to child-safe privacy controls for all users, applies GDPR/UK-GDPR regional obligations, and enforces a least-data security control set aligned to ISO 27001/SOC 2 operational practices for Freestyle Studio UGC and core game services.
+Adopt a launch-blocking child-safety and privacy baseline for Skyline Rhythm that combines COPPA-style protections for age-related data, GDPR/UK-GDPR regional obligations, and mandatory UGC safety controls for Freestyle Studio before go-live.
 
 # Decision
-Use a combined pre-launch baseline composed of:
+Update the compliance baseline to require the following before launch:
 
-- **COPPA-aligned child privacy controls by default** across the product because user age range is not constrained and Freestyle Studio supports UGC sharing.
-- **GDPR/UK-GDPR core controls** for lawful processing, transparency, user rights handling, and region-aware disclosures/transfers.
-- **Least-data security baseline** mapped to ISO 27001/SOC 2 style controls for access, encryption, auditability, incident response, and vendor governance.
+1. Privacy-by-default treatment for minors and any account with uncertain age status.
+2. Verifiable parental consent where jurisdictionally required prior to enabling child account features that process/share personal data beyond exempt scopes.
+3. Restricted sharing and discovery defaults for underage accounts in Freestyle Studio (no public-by-default publishing).
+4. Data minimization and purpose limitation across account, gameplay, and UGC pipelines.
+5. Regional data rights workflows (access, deletion, rectification, portability where applicable) with jurisdiction-aware handling for US and EU/UK launch regions.
+6. UGC safety controls including automated pre/post-publication checks, user reporting, and mandatory human-in-the-loop escalation paths.
+7. Auditable security controls for access management, encryption in transit/at rest where appropriate, logging, incident response readiness, and control ownership evidence.
 
-Mandatory controls before launch:
-
-1. Age-gating and age-state enforcement across onboarding and account/session flows.
-2. Privacy-by-default profiles, including no public sharing for child accounts.
-3. Parent/guardian consent workflow where jurisdictionally required.
-4. UGC safety controls: automated moderation, human escalation, user reporting, and appeal handling.
-5. Data minimization and purpose limitation by feature.
-6. Encryption in transit and at rest for relevant data stores and service paths.
-7. RBAC and MFA for admin/moderation/operations tooling.
-8. Auditable security and moderation logs.
-9. Retention and deletion flows, including account deletion and UGC deletion.
-10. DSAR handling workflows.
-11. Incident response runbook with breach-notification decision triggers.
-12. Third-party processor due diligence and DPAs.
-13. Region-aware privacy disclosures and transfer mapping.
+This baseline is launch-blocking: release readiness requires controls to be implemented, operationalized, and reviewable.
 
 # Alternatives Considered
-1. **GDPR-only baseline**
-   - Rejected because it under-covers child-specific obligations and UGC child-safety risk.
-2. **Adults-only policy with no minor support**
-   - Rejected because it constrains accessibility and product reach for the rhythm-game audience.
-3. **Defer UGC sharing to post-launch**
-   - Rejected because it reduces initial compliance risk but undermines a core Freestyle Studio value proposition.
+## Minimal platform-only compliance
+Not selected. While faster initially, it leaves substantial legal and trust exposure for age-related data handling and UGC sharing.
+
+## Full global enterprise compliance framework on day one
+Not selected. It improves coverage but is over-scoped for foundation stage delivery and creates disproportionate schedule risk.
 
 # Evidence
-- Research conclusion recommends a combined baseline (COPPA-aligned + GDPR/UK-GDPR + least-data security controls) for launch.
-- Product context includes UGC sharing in Freestyle Studio, increasing privacy and moderation obligations.
-- Risk analysis identifies key failure modes: age misclassification, moderation misses, and regional transfer misconfiguration.
-- Confidence level is **medium**: direction is strong under common game-platform norms, but exact obligations depend on final launch geographies and legal interpretation.
+- Product scope includes user accounts and social/UGC sharing in Freestyle Studio, increasing child-safety and privacy obligations.
+- Expected launch footprint includes US and EU/UK, requiring COPPA-style and GDPR/UK-GDPR-aligned handling.
+- Early, conservative controls reduce downstream rework and incident risk versus reactive post-launch compliance hardening.
+- Confidence: Medium; recommendation is robust for common game/privacy norms but requires counsel-reviewed jurisdiction mapping and final feature confirmation.
 
 # Risks and Mitigations
-- **Risk:** Misclassified age causes unlawful processing.
-  **Mitigation:** Conservative age defaults, strict age-state enforcement, and consent gating where required.
-- **Risk:** Moderation false negatives expose harmful UGC.
-  **Mitigation:** Layered moderation (automated + human review), SLA-backed escalation, and robust report/appeal process.
-- **Risk:** Cross-region transfer/disclosure misconfiguration.
-  **Mitigation:** Explicit regional data mapping, transfer controls, and legal/privacy review before launch.
-- **Risk:** Scope creep delays launch compliance completion.
-  **Mitigation:** Treat mandatory controls above as launch gates with clear owners and acceptance criteria.
+- **Risk: Age-gate accuracy and misclassification.**
+  - **Mitigation:** Conservative default for uncertain age, explicit age-state transitions, and re-verification/appeal paths.
+- **Risk: Cross-region policy drift and inconsistent enforcement.**
+  - **Mitigation:** Jurisdiction-aware policy configuration, centralized control ownership, and periodic compliance regression reviews.
+- **Risk: UGC moderation load exceeds operations capacity.**
+  - **Mitigation:** Layered automated moderation plus mandatory human escalation, queue SLOs, and phased feature exposure.
 
 # Traceability
-- Foundation decision source: **#180**.
-- Research input: **#187** — "[foundation-research] Which security/privacy compliance baseline applies (age-related data, UGC sharing in Freestyle Studio, regional data handling), and what controls are mandatory before launch? for #180".
-- Related references captured in research synthesis: COPPA-aligned child privacy obligations, GDPR/UK-GDPR core obligations, and ISO 27001/SOC 2 style security control mapping for operational baseline design.
+- Foundation issue: #180
+- Research issue: #187
+- Research title: [foundation-research] Which security/privacy compliance baseline applies (age-related data, UGC sharing in Freestyle Studio, regional data handling), and what controls are mandatory before launch? for #180
+- ADR reference: `docs/adr/adr-security-and-privacy-compliance-baseline-for-s.md`
+- Wiki page updated: `foundation/foundation-research-which-security-privacy-complia.md`
