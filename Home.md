@@ -6,6 +6,7 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 
 | Page | Description |
 |---|---|
+| [Summary](foundation/ci-cd-and-branch-protection-for-agent-authored-cha) | Adopt a trunk-based CI/CD and branch protection policy for all agent-authored changes so gameplay correctness remains stable and integration drift is minimized in an early-stage PC rhythm-action proje… |
 | [Summary](foundation/foundation-research-should-skyline-rhythm-ship-as) | Skyline Rhythm should ship on PC as a modular monolith with explicit domain boundaries for solo progression, co-op synchronized sessions, and asynchronous competition to maximize delivery speed while… |
 | [Summary](foundation/foundation-research-what-engine-runtime-and-networ) | For a PC-first rhythm-action game that needs deterministic-feeling timing and optional two-player co-op sync, the recommended standard is Unreal Engine 5 (C++) for runtime and Epic Online Services (EO… |
 | [Summary](foundation/foundation-research-what-identity-account-model-is) | For the MVP of a PC-first rhythm game, use platform-linked identity (for example, Steam/Epic) as the canonical player account, with a limited local guest mode only for offline first run; synchronize a… |
