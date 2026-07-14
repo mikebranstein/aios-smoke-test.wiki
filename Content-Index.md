@@ -4,3 +4,4 @@
 |---|---|---|
 | `foundation/foundation-research-should-skyline-rhythm-ship-as.md` | #181 | Foundation research #181 recommends a modular monolith for Skyline Rhythm’s initial PC release, with explicit domain boundaries and a planned path for later service extraction if scale demands it. |
 | `foundation/foundation-research-what-engine-runtime-and-networ.md` | #182 | Standardized runtime/network stack decision: use Unreal Engine 5 (C++) with EOS P2P plus rollback-capable sync and input-delay controls for deterministic-feeling PC-first rhythm-action co-op. |
+| `foundation/foundation-research-what-is-the-authoritative-stat.md` | #183 | Hybrid authoritative state model selected: deterministic local event-sourcing for offline/co-op runtime state with server-authoritative validation and canonical ledger writes for seasonal leaderboards and async rivalry outcomes. |
