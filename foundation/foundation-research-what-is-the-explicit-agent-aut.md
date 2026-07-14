@@ -1,49 +1,63 @@
 # Summary
-Define a two-tier autonomy boundary so agents can move quickly on implementation and gameplay tuning inside approved constraints, while decisions with product, architectural, security, or long-lived platform impact must be escalated through an ADR.
+Establish a two-tier agent autonomy boundary that preserves execution speed for implementation and gameplay-adjacent tuning within fixed guardrails, while requiring ADR escalation before merge for any change that alters product-defining constraints.
 
 # Decision
-Adopt a **two-tier decision boundary** for agent autonomy:
+Adopt and enforce a **two-tier autonomy boundary** for agent-authored decisions:
 
-- **Autonomous tier (no ADR required):** agents may decide implementation details, refactors, and gameplay-tuning changes that remain within locked foundation pillars, approved mode scope, and documented guardrails.
-- **Escalation tier (ADR required):** agents must escalate any change that alters core loop/pillars, player promise, progression economy structure, mode definitions, cross-team architecture contracts, data/privacy/security posture, or introduces irreversible platform/tooling commitments.
+## 1) Autonomous tier (no ADR required)
+Agents may decide and implement changes when all of the following are true:
+- The change is an implementation detail, refactor, tooling/process adjustment, or gameplay-adjacent tuning.
+- Core experience pillars and player promise remain unchanged.
+- Progression economy structure and reward integrity remain unchanged.
+- Multiplayer fairness/integrity posture remains unchanged.
+- Data/privacy/security/compliance posture remains unchanged.
+- Existing architecture contracts and approved mode boundaries are respected.
 
-Operational guardrails:
-- Maintain a written trigger checklist for ADR-required changes.
-- Treat `FOUNDATION.md` as the canonical constraint source.
-- Require explicit human decision records for all escalated items.
+## 2) Escalation tier (ADR required before merge)
+Agents must escalate through ADR when a change would:
+- Shift core experience pillars, target fantasy, or player promise.
+- Alter progression economy structure, monetization-sensitive balance, or season integrity assumptions.
+- Change multiplayer fairness model, authority boundaries, anti-cheat posture, or trust assumptions.
+- Modify data handling scope, privacy posture, security model, or compliance obligations.
+- Redefine cross-team architecture contracts, foundational module boundaries, or long-lived platform commitments.
+- Introduce irreversible decisions that materially constrain future product direction.
+
+## Operating rules
+- Treat `FOUNDATION.md` and accepted ADRs as canonical constraints.
+- Use a mandatory ADR trigger checklist in PR workflow for escalation-tier indicators.
+- Block merge for escalation-tier changes until ADR approval is recorded.
+- Keep rationale and scope explicit in ADRs to prevent boundary drift.
 
 # Alternatives Considered
-1. **Broad agent autonomy with post-hoc review**
-   - Benefit: fastest short-term throughput.
-   - Rejected because it increases drift, rework, and risk of silent product/architecture divergence.
-2. **ADR for most decisions**
-   - Benefit: high consistency and governance clarity.
-   - Rejected because it slows iteration and reduces experimentation velocity for routine execution decisions.
+## Broad autonomy with post-hoc review
+Not selected. It increases risk of silent drift in core experience, economy, and fairness decisions before alignment is restored.
+
+## ADR required for nearly all gameplay and architecture changes
+Not selected. It over-constrains iteration speed and creates unnecessary process overhead for routine implementation and safe tuning.
+
+## Human-only decisions for gameplay-adjacent tuning
+Not selected. It reduces throughput without proportional risk reduction when guardrails and escalation triggers are explicit.
 
 # Evidence
-- The research conclusion for issue #188 recommends this boundary as the best speed/coherence tradeoff for a small-to-mid team with fast iteration.
-- Governance practice in software/game delivery supports lightweight autonomy for local decisions and mandatory formal review for high-blast-radius decisions.
-- The boundary aligns with existing foundation pages that already lock key constraints (runtime/networking, multiplayer authority, identity, and authoritative state), indicating these areas should remain in ADR-required scope when materially changed.
-- Confidence is **MEDIUM-HIGH**: pattern is well-established; exact thresholds should be calibrated after early sprint usage.
+- Research conclusion for #188 recommends a two-tier boundary: autonomous execution for non-foundational tuning and mandatory ADR escalation for product-defining constraint changes.
+- Existing foundation decisions already emphasize protected quality gates, architecture boundaries, authoritative state/fairness controls, and compliance baseline, which require explicit preservation under autonomous changes.
+- The ADR at `docs/adr/adr-agent-autonomy-boundary-and-mandatory-escalati.md` provides the formal escalation anchor for boundary-triggering decisions.
 
 # Risks and Mitigations
-- **Risk: Boundary ambiguity causes inconsistent escalation.**
-  - **Mitigation:** publish and version a concrete ADR trigger checklist with examples and anti-examples.
-- **Risk: ADR process becomes a bottleneck.**
-  - **Mitigation:** define ADR SLA targets, rotate owners/reviewers, and use a lightweight template for rapid turnaround.
-- **Risk: Teams bypass governance under delivery pressure.**
-  - **Mitigation:** add periodic governance audits and enforce escalation checks in planning/review workflows.
-- **Risk: Over-conservative escalation reduces experimentation speed.**
-  - **Mitigation:** keep autonomous tier broad for reversible, local changes and revisit trigger thresholds after sprint retrospectives.
+- **Risk:** Boundary ambiguity causes inconsistent escalation behavior.
+  **Mitigation:** Maintain a concrete trigger checklist tied to pillars, economy, fairness, and compliance dimensions.
+
+- **Risk:** Over-escalation slows delivery.
+  **Mitigation:** Explicitly allow autonomous implementation/tuning when no product-defining constraint changes are triggered.
+
+- **Risk:** Under-escalation introduces foundational drift.
+  **Mitigation:** Enforce PR gating that requires declaring whether ADR triggers are present and blocks merge when unresolved.
+
+- **Risk:** Rules become stale as product scope evolves.
+  **Mitigation:** Review boundary criteria at major milestone changes and update ADR/FOUNDATION documentation together.
 
 # Traceability
 - Foundation issue: #180
-- Research issue: #188
-- Research title: "[foundation-research] What is the explicit agent autonomy boundary for architecture and gameplay-adjacent decisions versus mandatory ADR escalation?"
-- Canonical constraints reference: `FOUNDATION.md`
-- Related foundation governance/architecture context:
-  - `foundation/ci-cd-and-branch-protection-for-agent-authored-cha.md`
-  - `foundation/foundation-research-what-engine-runtime-and-networ.md`
-  - `foundation/foundation-research-what-multiplayer-model-should.md`
-  - `foundation/foundation-research-what-identity-account-model-is.md`
-  - `foundation/foundation-research-what-is-the-authoritative-stat.md`
+- Research issue: #188 — "[foundation-research] What is the explicit agent autonomy boundary for architecture and gameplay-adjacent decisions versus mandatory ADR escalation? for #180"
+- ADR: `docs/adr/adr-agent-autonomy-boundary-and-mandatory-escalati.md`
+- Related foundation pages: CI/CD and branch protection policy, architecture model, authoritative state model, multiplayer authority model, and security/privacy/compliance baseline under `foundation/`.
