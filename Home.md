@@ -6,7 +6,7 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 
 | Page | Description |
 |---|---|
-| [Discovery Run Summary](discovery/discovery-run-summary) | DISCOVERY_HALTED_NO_FOCUS |
+| [Discovery Run Summary](discovery/discovery-run-summary) | DISCOVERY_COMPLETE |
 
 ## foundation
 
