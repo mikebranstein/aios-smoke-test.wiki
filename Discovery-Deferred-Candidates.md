@@ -1,0 +1,9 @@
+## Deferred — 2026-07-15T02:43:27.656946+00:00
+
+### Freestyle UGC Minor-Safe Template Packs with Auto-Moderation Labels
+
+Potentially strong for safety-by-default and creative participation, but needs clearer evidence about content supply constraints and moderation throughput impact. The concept is to offer curated template packs with age-safe defaults and automatic rights/moderation metadata labels in Freestyle Studio. This appears aligned with compliance and UGC goals, but confidence is not yet high enough without operational validation on moderation SLA and creator adoption.
+
+### Agent-authored Gameplay Change Risk Heatmap in PR Workflow
+
+Could improve delivery health by flagging gameplay-critical changes with elevated regression risk and requiring ADR escalation cues, but this is partly process/tooling-heavy and may overlap existing governance gates. Keep for later discovery once baseline CI flake/rework patterns are quantified to avoid building redundant governance UX.

@@ -11,3 +11,4 @@
 | `foundation/foundation-research-which-security-privacy-complia.md` | #187 | Updated the foundation security/privacy baseline to a launch-blocking child-safety, regional privacy, and UGC-control standard with mandatory pre-go-live controls for US and EU/UK scope. |
 | `foundation/foundation-research-what-is-the-explicit-agent-aut.md` | #188 | Defines a two-tier agent autonomy boundary: agents may independently execute implementation and gameplay-adjacent tuning within fixed guardrails, while any product-defining change requires ADR escalation before merge. |
 | `discovery/discovery-run-summary.md` | #0 | Discovery run summary |
+| `Discovery-Deferred-Candidates.md` | #0 | Discovery deferred candidates |

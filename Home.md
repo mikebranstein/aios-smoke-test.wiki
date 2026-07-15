@@ -20,3 +20,9 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 | [Summary](foundation/foundation-research-what-is-the-explicit-agent-aut) | Establish a two-tier agent autonomy boundary that preserves execution speed for implementation and gameplay-adjacent tuning within fixed guardrails, while requiring ADR escalation before merge for any… |
 | [Summary](foundation/foundation-research-what-multiplayer-model-should) | Adopt **hosted client-server (dedicated authoritative servers)** as the default multiplayer model for Co-op Sync because it best balances latency tolerance, anti-cheat integrity, and sustainable opera… |
 | [Summary](foundation/foundation-research-which-security-privacy-complia) | Adopt a launch-blocking child-safety and privacy baseline for Skyline Rhythm that combines COPPA-style protections for age-related data, GDPR/UK-GDPR regional obligations, and mandatory UGC safety con… |
+
+## Top level
+
+| Page | Description |
+|---|---|
+| [Discovery Deferred Candidates](Discovery-Deferred-Candidates) | Potentially strong for safety-by-default and creative participation, but needs clearer evidence about content supply constraints and moderation throughput impact. The concept is to offer curated templ… |
