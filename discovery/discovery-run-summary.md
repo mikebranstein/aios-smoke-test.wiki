@@ -6,16 +6,16 @@ DISCOVERY_COMPLETE
 
 ## Created PM Ideas
 
-#191, #192, #193
+#194, #195, #196
 
 ## Deferred Count
 
-2
+1
 
 ## Dropped Count
 
-0
+1
 
 ## Traceability
 
-- Generated at: 2026-07-15T02:43:31.529543+00:00
+- Generated at: 2026-07-15T02:47:52.388322+00:00
