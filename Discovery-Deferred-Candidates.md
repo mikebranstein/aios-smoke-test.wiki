@@ -7,3 +7,9 @@ Potentially strong for safety-by-default and creative participation, but needs c
 ### Agent-authored Gameplay Change Risk Heatmap in PR Workflow
 
 Could improve delivery health by flagging gameplay-critical changes with elevated regression risk and requiring ADR escalation cues, but this is partly process/tooling-heavy and may overlap existing governance gates. Keep for later discovery once baseline CI flake/rework patterns are quantified to avoid building redundant governance UX.
+
+## Deferred — 2026-07-15T02:47:48.382461+00:00
+
+### [PM Idea]: Creator Remix Pack Marketplace for User-Monetized Trick Routines
+
+Promising for expression depth, but defer until stronger validation on UGC moderation load, rights workflows, and minor-safe defaults because compliance/operations risk is high for v1 capacity.
