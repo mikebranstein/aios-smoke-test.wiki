@@ -1,55 +1,50 @@
 ## Summary
-For co-op synchronization, Skyline Rhythm should use an authoritative server simulation model where clients submit inputs and receive server-validated state snapshots with reconciliation. This provides the best balance of gameplay integrity, anti-cheat credibility, and multiplayer consistency for internet-based PC co-op.
+Adopt authoritative server simulation as the canonical co-op networking model for Skyline Rhythm, with client-side input buffering/prediction for responsiveness and server reconciliation for correctness. This best balances synchronized shared-combo timing integrity, fairness, and anti-cheat credibility for 2-player internet-based PC co-op.
 
 ## Decision
-Adopt **authoritative server simulation** as the canonical networking model for co-op sync.
+Use **authoritative server simulation** for co-op sync.
 
 Implementation direction:
-- Clients send time-stamped input commands, not trusted gameplay outcomes.
-- Server owns authoritative simulation for shared co-op state, timing-critical judgments, combo/stamina, and score-relevant events.
-- Clients render with prediction for local responsiveness and interpolate/extrapolate remote entities from snapshots.
-- Server reconciliation/rollback corrects client divergence for timing-critical events.
-- Lag compensation is allowed only within bounded, abuse-resistant server-validated windows.
+- Clients submit timestamped input commands; clients do not author score-relevant outcomes.
+- Server owns authoritative simulation of shared co-op state, rhythm/timing judgments, combo/stamina, and score integrity.
+- Clients render local prediction and reconcile to server-validated snapshots.
+- Use bounded, abuse-resistant lag-compensation windows only where server-validated.
+- Apply region-aware matchmaking and input-delay tuning to preserve timing feel under normal broadband variance.
 
-Scope guardrails for MVP:
-- Prioritize core synchronized systems first: rope/shared state, timing events, combo/stamina, and score integrity.
-- Defer non-critical cosmetic synchronization until core sync stability and budget targets are met.
-- Keep host-authoritative mode out of ranked/progression-trusted paths; allow only as an experimental fallback for private/offline-like scenarios if needed.
+Scope constraints for MVP:
+- Prioritize synchronization correctness for timing events, shared combo/stamina, and score-relevant state.
+- Defer non-critical cosmetic sync fidelity until core synchronization stability is demonstrated.
+- Start with a scoped tick-rate/hosting profile sized for 2-player sessions and expand from telemetry.
 
 ## Alternatives Considered
 1. **Host-authoritative peer model**
-   - Pros: lower initial infrastructure and operational cost, faster implementation.
-   - Cons: host advantage, weaker trust for scores/replays, weaker anti-cheat posture, reduced fairness under variable network conditions.
-   - Why not chosen: fails integrity and trust requirements for progression/leaderboard-sensitive co-op.
+   - Pros: lower early infrastructure cost, faster bootstrap.
+   - Cons: weak anti-cheat posture, host advantage, host migration complexity, reduced ranked/leaderboard trust.
+   - Outcome: Rejected for MVP baseline because fairness and integrity are core retention constraints.
 
 2. **Deterministic lockstep**
-   - Pros: strong simulation consistency when determinism assumptions hold.
-   - Cons: brittle under real-world jitter/packet loss, high complexity for strict determinism across content/runtime, poor responsiveness risk for consumer internet conditions.
-   - Why not chosen: too operationally and technically fragile for this game’s latency/profile constraints.
+   - Pros: strong deterministic consistency under ideal conditions.
+   - Cons: high latency sensitivity, brittle under jitter/desync, poor fit for timing-heavy action feel over consumer internet.
+   - Outcome: Rejected for internet co-op MVP due to responsiveness risk and operational brittleness.
 
 ## Evidence
-- Research conclusion for issue #204 recommends authoritative server simulation as the strongest fit for integrity, anti-cheat posture, and consistency in PC internet co-op.
-- Architecture tradeoffs align with established multiplayer patterns: server authority improves trust in score/timing outcomes and reduces exploitable client trust boundaries.
-- Latency handling strategy is technically coherent with this model: client prediction for feel, interpolation/extrapolation for remote smoothing, and reconciliation for correctness.
-- Readiness dependencies identified by research directly support this choice: auth/session trust, regional non-prod environments, sync/determinism CI checks, and runtime observability for RTT/jitter/reconciliation.
-- Confidence is medium-high, with acknowledged need for implementation tuning (tick rate, snapshot cadence, reconciliation buffers, judgment windows).
+- Research analysis for foundation issue #200 concludes authoritative server simulation provides the strongest balance of fairness, consistency, and anti-cheat for this game’s co-op/rhythm constraints.
+- Comparative tradeoff review shows host-authoritative undermines trust/integrity, while lockstep over-penalizes latency and jitter for timing-heavy play.
+- Assumptions used: 2-player co-op sessions, standard consumer broadband conditions, and meaningful importance of leaderboard/co-op integrity.
+- Confidence: **MEDIUM-HIGH** given alignment with common action-rhythm networking practice under these constraints.
 
 ## Risks and Mitigations
-- **Risk: Higher backend and operations cost**
-  - Mitigations: region-scoped non-production rollout first, autoscaling, explicit tick/bandwidth budgets, staged capacity planning.
+1. **Latency can degrade rhythm feel**
+   - Mitigations: client-side prediction, input-buffer tuning, region-aware matchmaking, and server-validated compensation windows.
 
-- **Risk: Responsiveness regressions from server authority**
-  - Mitigations: tune client prediction and reconciliation thresholds, calibrate rhythm judgment UX windows, instrument perceived latency metrics.
+2. **Backend complexity and hosting cost increase**
+   - Mitigations: MVP-scoped tick rates/session scale, managed hosting where possible, phased optimization driven by usage telemetry.
 
-- **Risk: Increased implementation complexity**
-  - Mitigations: narrow MVP sync scope to core gameplay-critical state, defer cosmetic sync, enforce milestone-based integration with measurable sync quality gates.
-
-- **Risk: Abuse of lag compensation windows**
-  - Mitigations: server-side validation bounds, anomaly detection for timing outliers, conservative caps for rewinds and acceptance windows.
+3. **Reconciliation artifacts (snaps/corrections) can hurt UX**
+   - Mitigations: strict state ownership boundaries, rollback-safe event design, interpolation smoothing, and telemetry-based tuning of correction thresholds.
 
 ## Traceability
-- Foundation issue: [#200](https://github.com/mikebranstein/aios-workshop-instructions/issues/200)
-- Research issue: [#204](https://github.com/mikebranstein/aios-workshop-instructions/issues/204)
-- Research title: **[foundation-research] What is the authoritative multiplayer/networking model for co-op sync (authoritative server, host-authoritative, or lockstep), and how does that choice constrain latency handling and anti-cheat posture? for #200**
-- Related foundation page: `foundation/foundation-research-what-architecture-topology-sho.md` (complements backend topology by defining the co-op authority model)
-- ADR link: Not applicable
+- Foundation issue: #200
+- Research issue: #204 — "[foundation-research] What is the authoritative multiplayer/networking model for co-op sync (authoritative server, host-authoritative, or lockstep), and how does that choice constrain latency handling and anti-cheat posture?"
+- ADR linkage: `docs/adr/adr-00x-adopt-server-authoritative-co-op-sync-mode.md`
+- Updated wiki path: `foundation/foundation-research-what-is-the-authoritative-mult.md`
