@@ -6,6 +6,7 @@ _Auto-generated navigation index. It lists every page in this wiki and is update
 
 | Page | Description |
 |---|---|
+| [foundation research what agent autonomy boundary a](foundation/foundation-research-what-agent-autonomy-boundary-a) | Adopt a guardrailed agent-autonomy policy that preserves execution speed for implementation-local decisions while requiring ADR escalation for irreversible or cross-cutting architectural decisions dur… |
 | [foundation research what architecture topology sho](foundation/foundation-research-what-architecture-topology-sho) | Skyline Rhythm should adopt a modular backend services topology, fronted by a single API gateway/BFF, to support co-op synchronization, asynchronous ranking integrity, and sharing features with sustai… |
 | [foundation research what are the mvp success metri](foundation/foundation-research-what-are-the-mvp-success-metri) | Define explicit MVP go/no-go constraints for Skyline Rhythm so foundation decisions remain measurable, cost-bounded, and compliant while preserving core rhythm gameplay quality. |
 | [foundation research what identity account model is](foundation/foundation-research-what-identity-account-model-is) | Adopt an offline-first identity model with an optional platform-linked account so Skyline Rhythm preserves frictionless first-session play while still enabling co-op and social features when players o… |
