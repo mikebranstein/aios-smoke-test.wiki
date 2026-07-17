@@ -2,7 +2,7 @@
 
 | Wiki Page | Source Issue | Summary |
 |---|---|---|
-| `foundation/foundation-research-what-are-the-mvp-success-metri.md` | #201 | Sets Skyline Rhythm MVP go/no-go constraints for performance, latency, frame pacing, service cost ceilings, and privacy-by-default telemetry with traceability to issues #200 and #201. |
+| `foundation/foundation-research-what-are-the-mvp-success-metri.md` | #201 | Updated MVP go/no-go constraints to a single-PC-first operating envelope with explicit 60 FPS/latency/frame-time targets, $0.05 DAU/day online cost ceiling, privacy/compliance baseline, and target hardware floor for Skyline Rhythm foundation decisions. |
 | `foundation/foundation-research-what-architecture-topology-sho.md` | #203 | Adopt modular authoritative backend services with an offline-capable gameplay-first client to ensure co-op sync correctness, ranking integrity, and scalable sharing features for Skyline Rhythm foundation planning. |
 | `foundation/foundation-research-which-engine-runtime-and-prima.md` | #202 | Standardized the project on Unreal Engine 5 with C++ as primary and limited Blueprints, documenting rationale, alternatives, risks, and traceability to issues #200/#202 and the ADR. |
 | `foundation/foundation-research-what-is-the-authoritative-mult.md` | #204 | Adopt authoritative server simulation for co-op sync, using client prediction plus server reconciliation to balance timing responsiveness, fairness, and anti-cheat integrity for MVP. |
