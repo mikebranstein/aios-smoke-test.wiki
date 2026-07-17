@@ -13,3 +13,9 @@ Could improve delivery health by flagging gameplay-critical changes with elevate
 ### [PM Idea]: Creator Remix Pack Marketplace for User-Monetized Trick Routines
 
 Promising for expression depth, but defer until stronger validation on UGC moderation load, rights workflows, and minor-safe defaults because compliance/operations risk is high for v1 capacity.
+
+## Deferred — 2026-07-17T00:31:44.503636+00:00
+
+### [PM Idea]: UGC Regional Rights Auto-Classifier
+
+Promising for compliance operations, but needs stronger validation on moderation false-positive/false-negative tradeoffs and legal edge cases before committing to a PM idea; defer pending trust-and-safety signal deep-dive.
