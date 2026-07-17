@@ -1,64 +1,43 @@
+# Agent Autonomy Boundary and ADR Escalation Policy
+
 ## Summary
-Adopt a guardrailed agent-autonomy policy that preserves execution speed for implementation-local decisions while requiring ADR escalation for irreversible or cross-cutting architectural decisions during foundation and feature-generation phases.
+Adopt a tiered agent-autonomy policy for foundation and feature-generation phases: agents may self-approve low-blast-radius implementation decisions, while cross-cutting or irreversible architectural decisions require ADR escalation and human approval.
 
 ## Decision
-Use **guardrailed autonomy with mandatory ADR escalation**.
+Use a **three-tier autonomy boundary with mandatory ADR escalation for Tier 2/3 decisions**.
 
-Agents may decide without prior approval when all of the following are true:
-- The decision is implementation-local and reversible.
-- The change stays within locked foundation constraints and existing ADRs.
-- It does not alter system boundaries, cross-team contracts, or governance standards.
+- **Tier 1 (agent self-approve):** localized implementation details within existing module boundaries, naming choices, test strategy, and non-breaking refactors.
+- **Tier 2 (ADR + human approval required):** changes to architecture boundaries, persistence model/schema/migration path, authentication/authorization model, CI baseline, non-production deployment topology, observability baseline, or feature-flag framework.
+- **Tier 3 (ADR + explicit governance sign-off required):** irreversible or platform-coupling decisions with long-lived operational impact.
 
-Agents must escalate through an ADR before implementation when a change affects any of these architecture surfaces:
-- Runtime/engine/platform choices.
-- Data contracts and externally consumed schemas.
-- Persistence model and migration strategy.
-- Security/authentication/authorization model.
-- CI/CD and deployment architecture.
-- Observability standards and SLO instrumentation baselines.
-- Feature-flag strategy and rollout governance.
-- Any migration approach with irreversible operational impact.
-
-Operational policy controls:
-- Apply a decision-classification checklist in PR/issue workflow to classify "local" vs "architectural" decisions.
-- Use a lightweight ADR template with an explicit response SLA so escalation does not stall delivery.
-- Enforce policy via CI checks on changed architecture-sensitive files and configuration areas.
+Operating policy:
+1. Agents must classify each non-trivial decision against a decision matrix before implementation.
+2. If a decision touches Tier 2 or Tier 3 scope, implementation must not begin until ADR review approval is recorded.
+3. Provisional decisions are allowed only when explicitly labeled time-sensitive, with mandatory ADR follow-up and review within SLA.
+4. Reviewer assignment uses a default approver rotation with a fallback approver to prevent stalls.
 
 ## Alternatives Considered
-1. Full agent autonomy for architecture and implementation decisions.
-   - Pros: maximal speed, minimal human gating.
-   - Cons: high architecture drift risk, costly rework, inconsistent long-term system coherence.
-
-2. Human approval for nearly all architectural and technical decisions.
-   - Pros: high control and consistency.
-   - Cons: throughput bottlenecks, reduced agent utility, slower foundation and feature delivery.
-
-3. Guardrailed autonomy with ADR escalation (selected).
-   - Pros: balances speed and coherence; preserves local execution velocity while protecting high-impact architecture.
-   - Cons: requires clear boundaries and disciplined enforcement.
+1. **Full agent autonomy for all technical decisions:** improves short-term speed but materially increases architectural drift, rework risk, and audit gaps.
+2. **Human approval for nearly all changes:** maximizes control but significantly slows throughput and reduces practical agent leverage during foundation work.
 
 ## Evidence
-- The research synthesis recommends guardrailed autonomy with mandatory ADR escalation for irreversible or cross-cutting decisions.
-- The approach aligns with common software governance practice: local autonomy plus explicit architecture governance for high-impact surfaces.
-- It matches current assumptions: small team, rapid iteration, and no externally mandated compliance framework.
-- Confidence is **medium**: fit is strong for current phase, with planned tuning after initial implementation cycle.
+- The project is in foundation stage, where many decisions create long-term coupling and rework cost.
+- A tiered boundary preserves delivery speed for reversible/local choices while protecting high-impact architecture surfaces.
+- Mandatory ADR checkpoints improve auditability, accountability, and cross-functional alignment for durable decisions.
+- Lightweight ADR templates and a 24-hour reviewer SLA reduce process overhead while maintaining governance.
+- Confidence is **medium**: recommendation aligns with established software governance practice, though team reviewer capacity/SLA discipline is inferred.
 
 ## Risks and Mitigations
-- **Risk: Boundary ambiguity** may cause inconsistent escalation behavior.
-  - **Mitigation:** maintain a concrete decision-classification checklist with examples and periodic calibration.
-
-- **Risk: ADR overhead** may slow delivery.
-  - **Mitigation:** enforce lightweight ADR template, strict scope for required ADR fields, and response SLA.
-
-- **Risk: Inconsistent enforcement** across contributors and agents.
-  - **Mitigation:** add CI policy checks on architecture-sensitive paths and require traceable ADR references in PRs.
-
-- **Risk: Under-escalation of hidden cross-cutting effects**.
-  - **Mitigation:** require explicit impact statement in PRs and reviewer confirmation for architecture-surface changes.
+- **Risk:** Ambiguous policy interpretation causes inconsistent escalation.  
+  **Mitigation:** Maintain a concrete decision matrix with positive/negative examples and enforce classification in PR templates.
+- **Risk:** ADR overhead slows implementation.  
+  **Mitigation:** Use a lightweight ADR template, strict review SLA, and allow explicitly flagged provisional decisions with follow-up.
+- **Risk:** Approval bottlenecks block progress.  
+  **Mitigation:** Use explicit approver rotation and a documented fallback approver path.
 
 ## Traceability
 - Foundation issue: #200
 - Research issue: #207
-- Research title: [foundation-research] What agent-autonomy boundary and ADR escalation policy will govern which architectural decisions agents may make without approval during foundation and feature-generation phases? for #200
-- ADR link: Not yet created (to be added when first escalation ADR is recorded)
-- Related wiki area: foundation research decisions under `foundation/`
+- Research title: "[foundation-research] What agent-autonomy boundary and ADR escalation policy will govern which architectural decisions agents may make without approval during foundation and feature-generation phases? for #200"
+- ADR reference: `docs/adr/adr-agent-autonomy-boundary-and-escalation-policy.md`
+- Source summary: tiered autonomy recommendation with mandatory ADR escalation for cross-cutting/irreversible decisions, including alternatives and risk mitigations.
